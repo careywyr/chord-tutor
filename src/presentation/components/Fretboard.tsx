@@ -8,6 +8,7 @@ interface FretboardProps {
   endFret?: number;
   barreFret?: number;
   className?: string;
+  renderNote?: (pos: FretboardPosition) => React.ReactNode;
 }
 
 export const Fretboard: React.FC<FretboardProps> = ({ 
@@ -15,7 +16,8 @@ export const Fretboard: React.FC<FretboardProps> = ({
   startFret = 0, 
   endFret = 5, // Show fewer frets for vertical view usually
   barreFret,
-  className 
+  className,
+  renderNote
 }) => {
   // Ensure at least 4 frets are shown for context
   const safeEndFret = Math.max(endFret, startFret + 3);
@@ -24,8 +26,8 @@ export const Fretboard: React.FC<FretboardProps> = ({
   const visiblePositions = positions.filter(p => p.fret >= startFret && p.fret <= safeEndFret);
 
   return (
-    <div className={cn("relative bg-white p-4 select-none flex justify-center", className)}>
-      <div className="relative w-full max-w-[200px] aspect-[3/4]">
+    <div className={cn("relative bg-white pl-14 pr-4 py-4 select-none flex justify-center w-full", className)}>
+      <div className="relative w-full max-w-[300px] aspect-[4/5]">
         
         {/* Nut (Top bar) - Only if starting at fret 0 */}
         {startFret === 0 && (
@@ -33,7 +35,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
         )}
 
         {/* Main Board Container */}
-        <div className={cn("relative w-full h-full border-x-2 border-stone-300", startFret > 0 ? "border-t-2" : "")}>
+        <div className={cn("relative w-full h-full border-x-2 border-b-2 border-stone-300", startFret > 0 ? "border-t-2" : "")}>
           
           {/* Vertical Strings (6 strings) */}
           <div className="absolute inset-0 flex justify-between px-[1px]">
@@ -49,7 +51,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
             {Array.from({ length: totalFrets }).map((_, i) => (
               <div key={i} className="flex-1 border-b border-stone-300 relative w-full">
                 {/* Fret Number Label (Left side) */}
-                <span className="absolute left-[-1.5rem] top-[50%] -translate-y-1/2 text-xs text-stone-400 font-mono">
+                <span className="absolute left-[-3.5rem] top-[50%] -translate-y-1/2 text-xs text-stone-400 font-mono w-8 text-right pr-2">
                   {startFret + i + 1}
                 </span>
                 
@@ -101,7 +103,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
                  <div 
                     key={idx}
                     className={cn(
-                      "absolute w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shadow-md z-20 border-2 border-white",
+                      "absolute w-11 h-11 rounded-full flex flex-col items-center justify-center text-xs font-bold shadow-md z-20 border-2 border-white",
                       pos.isRoot ? "bg-red-500 text-white" : "bg-blue-600 text-white",
                       isOpen ? "bg-white text-stone-800 border-stone-800 border-2" : ""
                     )}
@@ -111,7 +113,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
                       transform: 'translate(-50%, -50%)' 
                     }}
                  >
-                   {pos.note}
+                   {renderNote ? renderNote(pos) : pos.note}
                  </div>
                );
              })}

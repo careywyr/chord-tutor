@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { ConversionPage } from '@/presentation/pages/ConversionPage';
 import { QuizPage } from '@/presentation/pages/QuizPage';
-import { BookOpen, GraduationCap } from 'lucide-react';
+import { IntervalExplorerPage } from '@/presentation/pages/IntervalExplorerPage';
+import { BookOpen, GraduationCap, Activity } from 'lucide-react';
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'learn' | 'quiz'>('learn');
+  const [activeTab, setActiveTab] = useState<'learn' | 'quiz' | 'intervals'>('learn');
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-900 flex flex-col">
@@ -24,6 +25,13 @@ function App() {
               <BookOpen size={16} /> 学习与转换
             </button>
             <button 
+              onClick={() => setActiveTab('intervals')}
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2
+                ${activeTab === 'intervals' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <Activity size={16} /> 音程探查
+            </button>
+            <button 
               onClick={() => setActiveTab('quiz')}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2
                 ${activeTab === 'quiz' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
@@ -36,7 +44,9 @@ function App() {
 
       {/* Content */}
       <main className="flex-1">
-        {activeTab === 'learn' ? <ConversionPage /> : <QuizPage />}
+        {activeTab === 'learn' && <ConversionPage />}
+        {activeTab === 'intervals' && <IntervalExplorerPage />}
+        {activeTab === 'quiz' && <QuizPage />}
       </main>
       
       <footer className="py-6 text-center text-gray-400 text-sm">
